@@ -1,0 +1,58 @@
+services:
+  fetal-brain-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fetal-brain-seg:latest
+    environment:
+      - DEVICE=cuda
+      - HEAD_MODEL_PATH=/models/head
+      - BRAIN_MODEL_PATH=/models/brain
+      - OUTPUT_DIR=/data/outputs
+    volumes:
+      # Input NIfTI volumes
+      - ./data/input:/data/input:ro
+      # Pipeline outputs
+      - ./outputs:/data/outputs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command:
+      - pipeline
+      - --input
+      - /data/input
+      - --output
+      - /data/outputs
+      - --head-model
+      - /models/head
+      - --brain-model
+      - /models/brain
+
+  # CPU-only fallback (no GPU required, slower inference)
+  fetal-brain-pipeline-cpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fetal-brain-seg:latest
+    environment:
+      - DEVICE=cpu
+      - HEAD_MODEL_PATH=/models/head
+      - BRAIN_MODEL_PATH=/models/brain
+      - OUTPUT_DIR=/data/outputs
+    volumes:
+      - ./data/input:/data/input:ro
+      - ./outputs:/data/outputs
+    command:
+      - pipeline
+      - --input
+      - /data/input
+      - --output
+      - /data/outputs
+      - --head-model
+      - /models/head
+      - --brain-model
+      - /models/brain

@@ -1,0 +1,5 @@
+# Runtime dependencies for head_seg/entire_pipeline.py (Docker inference image).
+# nnU-Net (pip install -e nnUNet-master/) supplies scipy, SimpleITK, nibabel, etc.
+python-dotenv>=1.0.0
+opencv-python-headless>=4.8.0
+numpy>=1.24

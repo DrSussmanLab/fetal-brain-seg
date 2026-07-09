@@ -1,0 +1,18 @@
+{
+    "name": "BrainSeg",
+    "description": "multi structure segmentation dataset converted from custom format",
+    "tensorImageSize": "4D",
+    "reference": "",
+    "licence": "",
+    "release": "1.0",
+    "channel_names": {
+        "0": "MRI"
+    },
+    "labels": {
+        "background": 0,
+        "brain": 1,
+        "eCSF": 2
+    },
+    "numTraining": 72,
+    "file_ending": ".nii.gz"
+}

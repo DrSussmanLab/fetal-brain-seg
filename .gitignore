@@ -1,0 +1,59 @@
+# Environment and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Data and model weights (too large for git)
+data/*
+!data/input/
+!data/input/.gitkeep
+models/*
+!models/head/
+!models/head/.gitkeep
+!models/brain/
+!models/brain/.gitkeep
+outputs/
+ablation_outputs/
+*.nii
+*.nii.gz
+*.pt
+*.pth
+*.ckpt
+
+# nnU-Net runtime directories
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+/tmp/
+*.tmp
+
+# Docker volumes
+docker-data/

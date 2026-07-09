@@ -1,0 +1,18 @@
+# Minimal nnU-Net runtime deps for inference (torch installed separately with CUDA wheels).
+# Omits graphviz, tifffile, requests, yacs — not imported by entire_pipeline.py.
+acvl-utils>=0.2.3,<0.3
+dynamic-network-architectures>=0.4.1,<0.5
+tqdm
+scipy
+batchgenerators>=0.25.1
+numpy>=1.24
+scikit-learn
+scikit-image>=0.19.3
+SimpleITK>=2.2.1
+pandas
+nibabel
+matplotlib
+seaborn
+batchgeneratorsv2>=0.3.0
+einops
+blosc2>=3.0.0b1

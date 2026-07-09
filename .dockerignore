@@ -1,0 +1,59 @@
+# Secrets and local config
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data and outputs (mounted at runtime)
+data/
+outputs/
+docker-data/
+*.nii
+*.nii.gz
+*.pt
+*.ckpt
+
+# Training / evaluation code (not used by entire_pipeline.py)
+brain_seg/
+head_seg/*
+!head_seg/entire_pipeline.py
+
+# Model folder bloat (inference uses fold_0 + checkpoint_final.pth only)
+models/**/validation/
+models/**/training_log_*
+models/**/debug.json
+models/**/progress.png
+models/**/checkpoint_best.pth
+models/**/dataset_fingerprint.json
+models/**/fold_1/
+models/**/fold_2/
+models/**/fold_3/
+models/**/fold_4/
+
+# nnU-Net build artifacts and stray mount dirs
+nnUNet-master/mnt/
+nnUNet-master/nnunetv2.egg-info/
+nnUNet_preprocessed/
+nnUNet_results/
+
+# IDE and OS
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docs and misc (not needed in image)
+*.md
+!nnUNet-master/**/*.md
+docker-compose.yml
+Dockerfile
+requirements.txt
