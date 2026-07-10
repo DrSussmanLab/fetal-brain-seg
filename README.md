@@ -2,7 +2,6 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.3389%2Ffnins.2026.1870124-blue)](https://doi.org/10.3389/fnins.2026.1870124)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)](#license)
 
 End-to-end deep learning pipeline for automated segmentation and biometry of the fetal brain from whole-body 3D SSFP MRI.
 
@@ -37,7 +36,6 @@ Replace `ymodarai1/fetal-brain-seg:latest` with the actual published image name.
 - [Environment Variables](#environment-variables)
 - [Data and Model Availability](#data-and-model-availability)
 - [Citation](#citation)
-- [License](#license)
 
 ## Overview
 
@@ -405,7 +403,7 @@ Training data (84 fetal SSFP MRI cases) was acquired under REB approval and is *
 If you use this code, please cite:
 
 ```bibtex
-@article{lo2026pipeline,
+@article{
   title={An end-to-end pipeline for automated fetal brain segmentation and biometry from 3D SSFP MRI},
   author={Modarai, Y and Lim, A and Lo, J and Wagner, M W and Miller, E and Vidarsson, L and Ertl-Wagner, B and Sussman, D},
   journal={Frontiers in Neuroscience},
@@ -413,11 +411,6 @@ If you use this code, please cite:
   doi={10.3389/fnins.2026.1870124}
 }
 ```
-
-## License
-
-- Pipeline code (`head_seg/`, `brain_seg/`, `config.py`): see repository LICENSE
-- `nnUNet-master/`: Apache 2.0 ([MIC-DKFZ/nnUNet](https://github.com/MIC-DKFZ/nnUNet))
 
 ## Acknowledgments
 Thank you to all the co-authors, collaborators and the MFI Lab for making this research possible! 
